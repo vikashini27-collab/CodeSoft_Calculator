@@ -1,0 +1,297 @@
+/*=============================
+  Google Font & Global Styles
+==============================*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#B8F2C9,#FFF3B0,#FFD6A5);
+    background-size:300% 300%;
+    animation:bgAnimation 10s ease infinite;
+}
+
+/*=============================
+ Animated Background
+==============================*/
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:.35;
+    animation:float 12s infinite linear;
+}
+
+.c1{
+    width:220px;
+    height:220px;
+    background:#B8F2C9;
+    top:8%;
+    left:8%;
+}
+
+.c2{
+    width:160px;
+    height:160px;
+    background:#FFD6A5;
+    top:70%;
+    left:10%;
+}
+
+.c3{
+    width:280px;
+    height:280px;
+    background:#FFF3B0;
+    top:20%;
+    right:10%;
+}
+
+.c4{
+    width:180px;
+    height:180px;
+    background:#ffffff;
+    bottom:5%;
+    right:15%;
+}
+
+.c5{
+    width:120px;
+    height:120px;
+    background:#CFFFE2;
+    top:45%;
+    left:45%;
+}
+
+/*=============================
+ Main Container
+==============================*/
+
+.container{
+    width:90%;
+    max-width:1200px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:60px;
+}
+
+/*=============================
+ Left Content
+==============================*/
+
+.content{
+    flex:1;
+}
+
+.content h1{
+    font-size:60px;
+    color:#2D3748;
+    margin-bottom:20px;
+}
+
+.content span{
+    color:#2BAE66;
+}
+
+.content p{
+    color:#555;
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.features{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.feature{
+    width:250px;
+    padding:16px;
+    border-radius:15px;
+    background:rgba(255,255,255,.45);
+    backdrop-filter:blur(12px);
+    font-weight:600;
+    color:#2D3748;
+    transition:.4s;
+}
+
+.feature:hover{
+    transform:translateX(12px);
+}
+
+.feature i{
+    color:#FF914D;
+    margin-right:12px;
+}
+
+/*=============================
+ Calculator
+==============================*/
+
+.calculator{
+    width:380px;
+    padding:30px;
+    border-radius:30px;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(18px);
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+#display{
+    width:100%;
+    height:80px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:white;
+    text-align:right;
+    font-size:34px;
+    padding:20px;
+    margin-bottom:25px;
+    color:#2D3748;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.08);
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+button{
+    height:70px;
+    border:none;
+    border-radius:18px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.3s;
+    background:white;
+    color:#2D3748;
+    box-shadow:0 8px 15px rgba(0,0,0,.08);
+}
+
+button:hover{
+    transform:translateY(-5px) scale(1.05);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+.operator{
+    background:#FFD6A5;
+    color:#D35400;
+    font-weight:600;
+}
+
+.equal{
+    background:#2BAE66;
+    color:white;
+}
+
+/*=============================
+ Footer
+==============================*/
+
+footer{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:#444;
+    font-size:15px;
+}
+
+/*=============================
+ Animations
+==============================*/
+
+@keyframes float{
+
+0%{
+transform:translateY(0px) rotate(0deg);
+}
+
+50%{
+transform:translateY(-35px) rotate(180deg);
+}
+
+100%{
+transform:translateY(0px) rotate(360deg);
+}
+
+}
+
+@keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/*=============================
+ Responsive
+==============================*/
+
+@media(max-width:900px){
+
+body{
+overflow:auto;
+padding:40px 0;
+}
+
+.container{
+flex-direction:column;
+text-align:center;
+}
+
+.content h1{
+font-size:42px;
+}
+
+.content{
+margin-bottom:40px;
+}
+
+.features{
+align-items:center;
+}
+
+.calculator{
+width:95%;
+max-width:380px;
+}
+
+footer{
+position:relative;
+margin-top:40px;
+}
+
+}
